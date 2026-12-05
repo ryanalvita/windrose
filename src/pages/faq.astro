@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { FAQ_ITEMS } from "../faq";
+---
+
+<Layout
+  title="Wind Rose Generator FAQ"
+  description="Answers about the free wind rose generator: what a wind rose is, CSV format, direction convention, compass points, colors, privacy and mobile use."
+>
+  {
+    FAQ_ITEMS.map((f) => (
+      <section>
+        <h2>{f.q}</h2>
+        <p>{f.a}</p>
+      </section>
+    ))
+  }
+  <p>
+    Ready to try it? Open the <a href="/">wind rose generator</a>. Or read the
+    <a href="/docs/">guides</a>.
+  </p>
+</Layout>

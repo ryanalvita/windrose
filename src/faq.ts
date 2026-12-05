@@ -10,11 +10,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What data format do I need?",
-    a: "A CSV file with a column for wind direction (degrees, 0-360) and a column for wind speed. Other columns are ignored. You can download a CSV template from the tool.",
+    a: "A comma-separated CSV with wind direction in degrees (0-360) in the first column and wind speed in m/s in the second column. You can download a CSV template from the tool.",
   },
   {
     q: "What direction convention does this tool use?",
-    a: "Meteorological convention: the direction value is where the wind comes from. For example, 90 degrees means the wind comes from the east. You can switch to 'To' mode in the settings if your data uses the opposite convention.",
+    a: "By default the tool plots each direction value as given. Standard weather-station data (the direction the wind comes from, 0 degrees = north, clockwise) gives the conventional wind rose with no changes. If your data records the direction the wind is heading, choose From in the Direction dropdown to rotate every value by 180 degrees.",
   },
   {
     q: "What compass point options are available?",

@@ -18,32 +18,37 @@ const { title, description, noindex = false } = Astro.props;
 
 const ogImage = new URL("/og-image.png", Astro.site);
 const isHome = Astro.url.pathname === "/";
+const isFaq = /^\/faq\/?$/.test(Astro.url.pathname);
 
 const jsonLd: object[] = [];
 if (isHome) {
-  jsonLd.push(
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      name: "Windrose - Wind Rose Plot Generator",
-      url: Astro.site,
-      description,
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any (web browser)",
-      browserRequirements: "Requires JavaScript",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      author: { "@type": "Person", name: "Ryan Alvita", url: "https://github.com/ryanalvita" },
+  jsonLd.push({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Windrose - Wind Rose Plot Generator",
+    url: Astro.site,
+    description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any (web browser)",
+    browserRequirements: "Requires JavaScript",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: {
+      "@type": "Person",
+      name: "Ryan Alvita",
+      url: "https://github.com/ryanalvita",
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQ_ITEMS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  );
+  });
+}
+if (isHome || isFaq) {
+  jsonLd.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_ITEMS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  });
 }
 ---
 

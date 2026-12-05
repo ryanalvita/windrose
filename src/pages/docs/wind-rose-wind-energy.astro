@@ -1,0 +1,61 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RelatedGuides from "../../components/RelatedGuides.astro";
+---
+
+<Layout
+  title="Wind Rose for Wind Energy"
+  description="How a wind rose helps with wind energy projects: finding the prevailing wind direction, spacing turbines and judging how often wind is in a useful speed range."
+>
+  <p>
+    In wind energy, a wind rose is one of the first charts used when looking at a
+    site. It shows where the wind comes from and how often it blows at useful
+    speeds.
+  </p>
+
+  <h2>What it tells you</h2>
+  <ul>
+    <li>
+      <strong>Dominant direction</strong> — turbines in a wind farm are usually
+      spaced further apart along the prevailing wind direction than across it, to
+      reduce wake losses.
+    </li>
+    <li>
+      <strong>Speed distribution</strong> — the colored speed bins show how often
+      the wind is too weak to generate much power and how often it is in a strong,
+      productive range.
+    </li>
+    <li>
+      <strong>Directional consistency</strong> — a narrow rose (one or two
+      dominant spokes) suggests a simple layout. A wide rose suggests a more
+      varied wind and a more complex layout.
+    </li>
+  </ul>
+
+  <h2>Using this generator</h2>
+  <ol>
+    <li>
+      Export your measurement mast, lidar or reanalysis data with wind direction
+      (degrees) and wind speed (m/s), see <a href="/docs/data-format/">the data
+      format</a>.
+    </li>
+    <li>
+      Upload it to the <a href="/">wind rose generator</a> and choose 16 compass
+      points for the most detail on a large dataset.
+    </li>
+    <li>
+      Read the table for exact percentages and download the chart as PNG for your
+      report.
+    </li>
+  </ol>
+
+  <h2>Limits</h2>
+  <p>
+    This chart shows how often the wind occurs, not how much energy it carries.
+    A proper resource assessment also needs at least a year of data, measurements
+    at hub height and other analysis. Use the wind rose for a first look and for
+    communication.
+  </p>
+
+  <RelatedGuides exclude="/docs/wind-rose-wind-energy" />
+</Layout>

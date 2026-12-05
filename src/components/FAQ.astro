@@ -146,12 +146,13 @@
       <span class="faq-toggle">+</span>
     </summary>
     <p class="text-lg mt-2 pl-2 leading-relaxed">
-      This tool uses <strong>meteorological convention</strong>: the direction
-      value represents where the wind <em>comes from</em>. For example, a value
-      of 90° means the wind comes from the east (eastward). You can switch to
-      "To" mode in the settings panel, which reverses this — useful if your
-      dataset uses the opposite convention. In that case, you may also need to
-      add 180° to each value.
+      By default the tool plots each direction value <strong>as given</strong>.
+      Standard weather-station data uses the meteorological convention (the
+      direction the wind comes from, 0° = north, clockwise), so it gives the
+      conventional wind rose with no changes. If your data records the
+      direction the wind is heading instead, choose <strong>From</strong> in the
+      Direction dropdown to rotate every value by 180°.
+      <a href="/docs/wind-direction-convention/">Read more about direction conventions</a>.
     </p>
   </details>
 

@@ -1,0 +1,72 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RelatedGuides from "../../components/RelatedGuides.astro";
+---
+
+<Layout
+  title="How to Read a Wind Rose Diagram"
+  description="A wind rose shows how often wind blows from each direction and at what speed. Learn to read spokes, colors and percentages on a wind rose chart."
+>
+  <p>
+    A wind rose is a circular chart that summarizes many wind observations at one
+    place: which directions the wind blows from most often, and how strong it
+    usually is.
+  </p>
+
+  <h2>The parts of the chart</h2>
+  <ul>
+    <li>
+      <strong>Spokes (compass points)</strong> — each spoke is one direction
+      sector. You can use 4, 8 or 16 sectors. With 16 sectors each one covers
+      22.5°, so the chart is more detailed but needs more data to look smooth.
+    </li>
+    <li>
+      <strong>Spoke length</strong> — how often the wind falls in that sector,
+      shown as a percentage of all observations. Read it against the percentage
+      rings.
+    </li>
+    <li>
+      <strong>Colors</strong> — each color is a wind-speed range (for example 0–2,
+      2–4 m/s). Each spoke is stacked from the lowest speed at the centre to the
+      highest at the tip.
+    </li>
+    <li>
+      <strong>Legend and table</strong> — the legend names each speed bin. The
+      table under the configuration shows the exact percentage in every
+      direction and speed bin.
+    </li>
+  </ul>
+
+  <h2>What to look for</h2>
+  <ul>
+    <li>
+      <strong>Prevailing direction</strong> — the longest spoke. A single dominant
+      spoke means a steady wind regime. Several similar spokes mean variable wind.
+    </li>
+    <li>
+      <strong>Strong-wind direction</strong> — the spokes with the most
+      high-speed color. This can differ from the most frequent direction.
+    </li>
+    <li>
+      <strong>Sample size</strong> — a wind rose from a few days is a weather
+      snapshot. A season or a year gives a climate picture.
+    </li>
+  </ul>
+
+  <h2>Tips</h2>
+  <ul>
+    <li>
+      Choose speed bins that match your use, such as 1 m/s steps for low winds or
+      2–5 m/s steps for storms.
+    </li>
+    <li>
+      Check that the direction convention matches your data. See
+      <a href="/docs/wind-direction-convention/">From vs To</a>.
+    </li>
+  </ul>
+  <p>
+    <a href="/">Make your own wind rose</a> from a CSV file.
+  </p>
+
+  <RelatedGuides exclude="/docs/how-to-read-a-wind-rose" />
+</Layout>

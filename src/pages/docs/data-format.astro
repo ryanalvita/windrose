@@ -1,0 +1,66 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RelatedGuides from "../../components/RelatedGuides.astro";
+---
+
+<Layout
+  title="Wind Rose CSV Data Format"
+  description="How to format a CSV file for the wind rose generator: wind direction in degrees, wind speed in m/s, column order, and what happens to out-of-range values."
+>
+  <p>
+    The <a href="/">wind rose generator</a> reads a plain comma-separated CSV file
+    with two numbers per row: the wind direction and the wind speed.
+  </p>
+
+  <h2>Columns</h2>
+  <ul>
+    <li>
+      <strong>Column 1: <code>wind_direction</code></strong> — degrees, from 0 to
+      360. 0 (and 360) is north, 90 is east, 180 is south, 270 is west.
+    </li>
+    <li>
+      <strong>Column 2: <code>wind_speed</code></strong> — metres per second (m/s).
+    </li>
+  </ul>
+  <p>
+    The columns are read by <strong>position</strong>, not by name, so keep the
+    direction first and the speed second. Extra columns after the second are
+    ignored.
+  </p>
+
+  <h2>Example</h2>
+  <pre><code>wind_direction,wind_speed
+0,5.2
+45,3.8
+90,6.1
+135,4.5</code></pre>
+  <p>
+    You can download a ready-made file from the tool: use the
+    <a href="/windrose_template.csv">CSV template</a>, replace the rows with your
+    own data and upload it back.
+  </p>
+
+  <h2>Things to know</h2>
+  <ul>
+    <li>Use commas as the separator, with one observation per line.</li>
+    <li>Use a dot as the decimal separator (5.2, not 5,2).</li>
+    <li>
+      Speeds below the <em>minimum speed</em> or above the <em>maximum speed</em>
+      you set in the configuration are left out of the chart. Widen the range if you
+      expect stronger winds.
+    </li>
+    <li>
+      If your speeds are in knots, km/h or mph, convert them to m/s before
+      uploading. The chart labels assume m/s.
+    </li>
+    <li>
+      Your file is processed in your browser. It is never uploaded to a server.
+    </li>
+  </ul>
+  <p>
+    Not sure whether your direction values mean "wind from" or "wind towards"?
+    See <a href="/docs/wind-direction-convention/">wind direction conventions</a>.
+  </p>
+
+  <RelatedGuides exclude="/docs/data-format" />
+</Layout>

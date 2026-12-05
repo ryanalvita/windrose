@@ -1,0 +1,53 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RelatedGuides from "../../components/RelatedGuides.astro";
+---
+
+<Layout
+  title="Wind Direction: From vs To"
+  description="Meteorological wind direction is where the wind comes from. Learn how the wind rose generator plots direction values and when to use the 180° flip."
+>
+  <p>
+    The most common source of a "wrong-looking" wind rose is a mismatch between
+    the direction convention in the data and the one the chart assumes.
+  </p>
+
+  <h2>Meteorological convention</h2>
+  <p>
+    Weather stations, meteorological services and reanalysis datasets normally
+    report wind direction as the direction the wind <strong>comes from</strong>,
+    measured in degrees clockwise from north. A wind direction of 90° is an east
+    wind: it blows from the east towards the west.
+  </p>
+
+  <h2>How this generator plots direction</h2>
+  <p>The <em>Direction</em> dropdown in the configuration has two options:</p>
+  <ul>
+    <li>
+      <strong>To (default)</strong> — each direction value is plotted exactly as
+      it appears in the file. With standard meteorological data this gives the
+      conventional wind rose, where each spoke points to the direction the wind
+      comes from.
+    </li>
+    <li>
+      <strong>From</strong> — every value is rotated by 180° before plotting. Use
+      this if your file records the direction the wind is <em>heading</em> (for
+      example some model output or ocean-current style data) and you want the
+      conventional wind rose.
+    </li>
+  </ul>
+
+  <h2>Quick check</h2>
+  <p>
+    If you know the site's prevailing wind (for example, westerlies), look at
+    which spoke is longest. If it is on the opposite side to what you expect,
+    switch the Direction option and compare.
+  </p>
+
+  <p>
+    See also: <a href="/docs/data-format/">the CSV data format</a> and
+    <a href="/docs/how-to-read-a-wind-rose/">how to read a wind rose</a>.
+  </p>
+
+  <RelatedGuides exclude="/docs/wind-direction-convention" />
+</Layout>
