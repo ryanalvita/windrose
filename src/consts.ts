@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = "Windrose";
 export const SITE_DESCRIPTION =
-  "Free online wind rose diagram generator. Upload a CSV of wind direction and speed, customize bins, compass points and colors, and download your wind rose plot as PNG. No sign-up, runs in your browser.";
+  "Free wind rose generator and windrose maker. Upload a CSV of wind direction and speed to create a wind rose diagram or chart, customize it, and download as PNG.";
 export const SITE_URL = "https://windrose.ryanalvita.com";
 export const HOME_TITLE =
-  "Wind Rose Plot Generator - Free Online Wind Rose Diagram from CSV";
+  "Wind Rose Generator - Free Windrose Diagram & Chart Maker";
