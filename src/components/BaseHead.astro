@@ -3,7 +3,6 @@
 // all pages through the use of the <BaseHead /> component.
 import "../styles/global.css";
 import type { ImageMetadata } from "astro";
-import { SITE_TITLE } from "../consts";
 import { FAQ_ITEMS } from "../faq";
 
 interface Props {
@@ -53,12 +52,6 @@ if (isHome) {
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="robots" content="index, follow" />
-<link
-  rel="alternate"
-  type="application/rss+xml"
-  title={SITE_TITLE}
-  href={new URL("rss.xml", Astro.site)}
-/>
 <meta name="generator" content={Astro.generator} />
 
 <!-- Font preloads -->
