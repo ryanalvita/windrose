@@ -8,8 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://ryanalvita.github.io",
-  base: "/windrose",
+  site: "https://windrose.ryanalvita.com",
   integrations: [mdx(), sitemap()],
 
   vite: {
