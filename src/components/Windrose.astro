@@ -3,10 +3,18 @@
 ---
 
 <div class="w-full" id="windrose-root">
+  <div class="mx-6 mt-6 text-center">
+    <h1 class="page-title">Wind Rose Plot Generator</h1>
+    <p class="text-lg">
+      Create a free online wind rose diagram from your CSV data. Set compass
+      points, speed bins and colors, then download the chart as PNG.
+    </p>
+  </div>
+
   <!-- Controls Section -->
   <div class="my-6 mx-6">
     <div class="flex items-center mb-2">
-      <h4>Configuration</h4>
+      <h2 class="section-heading">Configuration</h2>
       <button
         id="resetBtn"
         class="ml-auto px-2 py-1 bg-gray-400 text-white rounded-md hover:bg-gray-600 hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer"
@@ -109,7 +117,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 mx-6">
       <!-- Table Section -->
       <div>
-        <h4>Table</h4>
+        <h2 class="section-heading">Table</h2>
         <div
           class="bg-white border-2 border-gray-300 rounded-lg p-4 shadow-sm"
           style="height:auto;overflow:visible;"
@@ -123,7 +131,7 @@
       </div>
       <!-- Chart Section -->
       <div>
-        <h4>Chart</h4>
+        <h2 class="section-heading">Chart</h2>
         <div class="bg-white border-2 border-gray-300 rounded-lg p-4 shadow-sm">
           <div id="windrose-plot" style="height: 600px; width: 100%"></div>
         </div>
@@ -135,7 +143,9 @@
   <div
     class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 shadow-sm mx-6"
   >
-    <h4 class="text-lg font-medium text-blue-600 mb-2">Instructions:</h4>
+    <h2 class="section-heading text-lg font-medium text-blue-600 mb-2">
+      How to use
+    </h2>
     <ul class="text-blue-600 space-y-1">
       <li>
         • Configure compass points (4, 8, 16), minimum-maximum speed, and bin
