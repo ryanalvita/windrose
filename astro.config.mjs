@@ -14,14 +14,21 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Old pages that now redirect into the FAQ.
-      filter: (page) => !/\/(feedback|support)\/?$/.test(page),
+      filter: (page) => !/\/(feedback|support|docs)(\/|$)/.test(page),
     }),
   ],
 
-  // Feedback and support are questions on the FAQ page now.
+  // Feedback, support and the guides now live in the FAQ.
   redirects: {
     "/feedback": "/faq/#feedback",
     "/support": "/faq/#support",
+    "/docs": "/faq/",
+    "/docs/data-format": "/faq/#data-format",
+    "/docs/wind-direction-convention": "/faq/#direction-convention",
+    "/docs/how-to-read-a-wind-rose": "/faq/#how-to-read-a-wind-rose",
+    "/docs/wind-rose-for-sailing": "/faq/#common-applications",
+    "/docs/wind-rose-wind-energy": "/faq/#common-applications",
+    "/docs/how-it-works": "/faq/#how-it-works",
   },
 
   vite: {

@@ -20,7 +20,7 @@ export const SITE = {
     subtitle:
       "A free windrose maker: create a wind rose diagram, chart or plot from your CSV data. Set compass points, speed bins and colors, then download the wind rose as a PNG.",
     primaryCta: { label: "Make a wind rose", href: "#tool" },
-    secondaryCta: { label: "Read the guides", href: "/docs/" },
+    secondaryCta: { label: "Read the FAQ", href: "/faq/" },
   },
 
   author: {

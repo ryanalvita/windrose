@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Windrose from "../components/Windrose.astro";
 import FAQSection from "../components/FAQSection.astro";
-import RelatedGuides from "../components/RelatedGuides.astro";
 import { webAppJsonLd } from "../lib/seo";
 ---
 
@@ -13,9 +12,4 @@ import { webAppJsonLd } from "../lib/seo";
     <Windrose />
   </section>
   <FAQSection />
-  <section class="page pb-24">
-    <div class="docs-prose max-w-3xl">
-      <RelatedGuides />
-    </div>
-  </section>
 </BaseLayout>

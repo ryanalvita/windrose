@@ -28,6 +28,19 @@ export const FAQ_ITEMS: FAQItem[] = [
     a: "Wind rose charts help professionals and researchers quickly identify dominant wind directions and typical wind speeds, which is essential for applications ranging from weather forecasting to wind farm planning.",
   },
   {
+    id: "how-to-read-a-wind-rose",
+    q: "How do I read a wind rose?",
+    a: "Each spoke is a compass direction and its length is how often the wind falls in that sector, as a percentage of all observations. Each color is a wind speed range, stacked from the lowest speed at the centre to the highest at the tip. The longest spoke is the prevailing wind direction.",
+    body: `<p>A wind rose summarizes many wind observations at one place: which directions the wind blows from most often, and how strong it usually is.</p>
+<ul>
+<li><strong>Spokes</strong>: each spoke is one compass sector (4, 8 or 16). More sectors give more detail but need more data to look smooth.</li>
+<li><strong>Spoke length</strong>: how often the wind falls in that sector, as a percentage of all observations. Read it against the percentage rings.</li>
+<li><strong>Colors</strong>: each color is a wind speed range, stacked from the lowest speed at the centre to the highest at the tip.</li>
+<li><strong>Table</strong>: the table next to the chart shows the exact percentage in every direction and speed bin.</li>
+<li><strong>Prevailing wind</strong>: the longest spoke. One dominant spoke means a steady wind, several similar spokes mean variable wind.</li>
+</ul>`,
+  },
+  {
     id: "common-applications",
     q: "Common applications",
     a: "Meteorology and weather studies, sailing and marine navigation, wind energy, air quality and pollution studies, data analysis and visualization, and agriculture and environmental management.",
@@ -57,20 +70,20 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "data-format",
     q: "What data format do I need?",
-    a: "A comma-separated CSV with wind direction in degrees (0 to 360) in the first column and wind speed in m/s in the second column. You can download a CSV template from the tool.",
-    body: `<p>Your CSV file needs two columns, in this order:</p>
+    a: "A comma-separated CSV with wind direction in degrees (0 to 360) in the first column and wind speed in m/s in the second column. Extra columns are ignored. Speeds outside the minimum and maximum speed you set are left out of the chart. If your speeds are in knots, km/h or mph, convert them to m/s first. You can download a CSV template from the tool.",
+    body: `<p>Your CSV file needs two comma-separated columns, in this order:</p>
 <ul>
-<li>wind direction in degrees (0 to 360)</li>
-<li>wind speed in m/s</li>
+<li><strong>wind direction</strong> in degrees (0 to 360), where 0 is north, 90 is east, 180 is south and 270 is west</li>
+<li><strong>wind speed</strong> in m/s</li>
 </ul>
-<p>Extra columns after the second one are ignored. Most datasets from weather stations and meteorological services follow this format and can be used directly. See the <a href="/docs/data-format/">data format guide</a> for details.</p>`,
+<p>Extra columns after the second one are ignored. Use a dot as the decimal separator (5.2, not 5,2). Speeds below the minimum speed or above the maximum speed you set in the configuration are left out of the chart, so widen the range if you expect stronger winds. If your speeds are in knots, km/h or mph, convert them to m/s before uploading. Most datasets from weather stations and meteorological services follow this format. You can download a CSV template from the tool.</p>`,
     featured: true,
   },
   {
     id: "direction-convention",
     q: "What direction convention does this tool use?",
     a: "By default the tool plots each direction value as given. Standard weather-station data (the direction the wind comes from, 0 degrees = north, clockwise) gives the conventional wind rose with no changes. If your data records the direction the wind is heading, choose From in the Direction dropdown to rotate every value by 180 degrees.",
-    body: `<p>By default the tool plots each direction value <strong>as given</strong>. Standard weather-station data uses the meteorological convention (the direction the wind comes from, 0° = north, clockwise), so it gives the conventional wind rose with no changes. If your data records the direction the wind is heading instead, choose <strong>From</strong> in the Direction dropdown to rotate every value by 180°. <a href="/docs/wind-direction-convention/">Read more about direction conventions</a>.</p>`,
+    body: `<p>By default the tool plots each direction value <strong>as given</strong>. Standard weather-station data uses the meteorological convention (the direction the wind comes from, 0° = north, clockwise), so it gives the conventional wind rose with no changes. If your data records the direction the wind is heading instead, choose <strong>From</strong> in the Direction dropdown to rotate every value by 180°.</p>`,
     featured: true,
   },
   {
@@ -82,6 +95,20 @@ export const FAQ_ITEMS: FAQItem[] = [
     id: "colors",
     q: "Can I customize the color scheme?",
     a: "Yes. Click the color button to choose from several Plotly and D3 color scales: Plotly, D3, G10, T10, and Alphabet. Each scale is designed for distinct categories and works well for distinguishing speed bins.",
+  },
+  {
+    id: "how-it-works",
+    q: "How does the wind rose generator work?",
+    a: "It is a static web page. Your CSV is read by JavaScript in your browser, binned by compass direction and by speed, converted to percentages, and drawn with Plotly.js as a polar bar chart. No server receives your data, and the source code is open on GitHub.",
+    body: `<p>The generator is a static web page with no server. Your CSV is read and plotted by JavaScript in your own browser.</p>
+<ol>
+<li><strong>Read the CSV</strong> with the browser FileReader API.</li>
+<li><strong>Bin by direction</strong>: each value goes into one of 4, 8 or 16 compass sectors, centred on the compass points.</li>
+<li><strong>Bin by speed</strong>: each speed goes into a range between your minimum and maximum speed, in steps of the bin size. Values outside the range are dropped.</li>
+<li><strong>Convert to percentages</strong>: the counts in each direction and speed bin are divided by the total.</li>
+<li><strong>Draw the chart</strong> with <a href="https://plotly.com/javascript/">Plotly.js</a>: one polar bar (barpolar) trace per speed bin, stacked from the centre.</li>
+</ol>
+<p>The source code is open on <a href="https://github.com/ryanalvita/windrose" target="_blank" rel="noopener">GitHub</a>.</p>`,
   },
   {
     id: "free-and-private",
