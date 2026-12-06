@@ -44,8 +44,8 @@ export const TOOLS = [
     description: "Wind rose plot generator from CSV",
   },
   {
-    name: "Bank Statement Parser",
-    href: "https://bankstatementparser.ryanalvita.com",
+    name: "Bank PDF to Sheet",
+    href: "https://bankpdftosheet.ryanalvita.com",
     description: "PDF statements to spreadsheet",
   },
   {
