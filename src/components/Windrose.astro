@@ -4,23 +4,23 @@
 
 <div class="w-full" id="windrose-root">
   <!-- Controls Section -->
-  <div class="my-6 mx-6">
+  <div class="mb-6">
     <div class="flex items-center mb-2">
-      <h2 class="section-heading">Configuration</h2>
+      <h2 class="text-xl font-bold">Configuration</h2>
       <button
         id="resetBtn"
-        class="ml-auto px-2 py-1 bg-gray-400 text-white rounded-md hover:bg-gray-600 hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer"
+        class="ml-auto cursor-pointer rounded-full border border-line-strong px-4 py-1.5 text-sm font-semibold text-ink hover:bg-card"
         style="display:none"
       >
         Reset
       </button>
     </div>
-    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 space-y-4">
+    <div class="space-y-4 rounded-2xl border border-line bg-card p-4">
       <div class="flex flex-wrap gap-4 items-center relative">
         <label class="font-medium">Compass Points</label>
         <select
           id="binCount"
-          class="px-3 py-2 border border-gray-300 rounded-md w-20 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
         >
           <option value="4">4</option>
           <option value="8" selected>8</option>
@@ -33,7 +33,7 @@
           value="0"
           min="0"
           step="0.5"
-          class="px-3 py-2 border border-gray-300 rounded-md w-20 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <label class="font-medium ml-4">Max. Speed</label>
         <input
@@ -42,7 +42,7 @@
           value="10"
           min="1"
           step="0.5"
-          class="px-3 py-2 border border-gray-300 rounded-md w-20 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <label class="font-medium ml-4">Bin Size</label>
         <input
@@ -51,13 +51,13 @@
           value="2"
           min="0.5"
           step="0.5"
-          class="px-3 py-2 border border-gray-300 rounded-md w-20 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <div class="flex items-center gap-2 ml-4">
           <label class="font-medium">Direction:</label>
           <select
             id="directionMode"
-            class="px-3 py-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink focus:outline-none focus:ring-2 focus:ring-accent"
           >
             <option value="to">To</option>
             <option value="from">From</option>
@@ -65,7 +65,7 @@
         </div>
         <button
           id="generateDataBtn"
-          class="absolute right-14 top-1/2 -translate-y-1/2 px-2 py-1 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-blue-100 hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer flex items-center"
+          class="absolute right-14 top-1/2 -translate-y-1/2 px-2 py-1 bg-card text-ink border border-line-strong rounded-full hover:bg-bg hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer flex items-center"
           title="Generate Sample Data"
           style="transition: transform 0.15s, box-shadow 0.15s;"
         >
@@ -73,7 +73,7 @@
         </button>
         <button
           id="colorSchemeBtn"
-          class="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-1 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-blue-100 hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer flex items-center"
+          class="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-1 bg-card text-ink border border-line-strong rounded-full hover:bg-bg hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer flex items-center"
           title="Select Color Scheme"
         >
           🎨
@@ -88,15 +88,14 @@
       <a
         href="/windrose_template.csv"
         download
-        class="px-4 py-2 mr-4 bg-gray-300 text-black rounded-md hover:bg-gray-400 focus:outline-none cursor-pointer font-medium transition-colors"
-        style="color: black"
+        class="btn btn-ghost mr-4"
         title="Download CSV Template"
       >
         📥 Download CSV Template
       </a>
       <label
         for="fileUpload"
-        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 focus:outline-none cursor-pointer font-medium transition-colors"
+        class="btn btn-primary"
       >
         📁 Upload CSV File
       </label>
@@ -106,12 +105,12 @@
 
   <!-- Table and Graph Side by Side (conditionally rendered) -->
   <div id="windrose-visuals" style="display:none">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 mx-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
       <!-- Table Section -->
       <div>
-        <h2 class="section-heading">Table</h2>
+        <h2 class="text-xl font-bold">Table</h2>
         <div
-          class="bg-white border-2 border-gray-300 rounded-lg p-4 shadow-sm"
+          class="rounded-2xl border border-line bg-white p-4"
           style="height:auto;overflow:visible;"
         >
           <div
@@ -123,8 +122,8 @@
       </div>
       <!-- Chart Section -->
       <div>
-        <h2 class="section-heading">Chart</h2>
-        <div class="bg-white border-2 border-gray-300 rounded-lg p-4 shadow-sm">
+        <h2 class="text-xl font-bold">Chart</h2>
+        <div class="rounded-2xl border border-line bg-white p-4">
           <div id="windrose-plot" style="height: 600px; width: 100%"></div>
         </div>
       </div>
@@ -133,12 +132,10 @@
 
   <!-- Instructions Section -->
   <div
-    class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 shadow-sm mx-6"
+    class="rounded-2xl border border-line bg-card p-6"
   >
-    <h2 class="section-heading text-lg font-medium text-blue-600 mb-2">
-      How to use
-    </h2>
-    <ul class="text-blue-600 space-y-1">
+    <h2 class="mb-2 text-xl font-bold">How to use</h2>
+    <ul class="space-y-1 text-muted">
       <li>
         • Configure compass points (4, 8, 16), minimum-maximum speed, and bin
         size
@@ -151,7 +148,8 @@
       <li>
         • You can also download the CSV template, fill it with your data, and
         upload it back.
-        <li>
+      </li>
+      <li>
           • The table shows the percentage of data points in each
           direction/speed bin
         </li>
@@ -160,9 +158,14 @@
           color representing a speed bin
         </li>
         <li>• Use Plotly controls to download the table or chart as PNG</li>
-      </li>
     </ul>
   </div>
+  <style is:global>
+    /* The color picker is built in the script with a white background and no text color. */
+    #colorSchemeDropdown button {
+      color: #111827;
+    }
+  </style>
   <script>
     import Plotly from "plotly.js-dist-min";
 
