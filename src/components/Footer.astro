@@ -1,16 +1,19 @@
 ---
 import { SITE, otherTools } from "../config/site";
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
-  <div class="page flex flex-wrap justify-between gap-10 pt-10 pb-14">
-    <div class="max-w-xs">
-      <div class="font-display text-lg font-bold tracking-tight">{SITE.name}</div>
-      <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
-        A small, free tool by <a href={SITE.author.url}>{SITE.author.name}</a>.
-        Your data stays in your browser.
-      </p>
-    </div>
+  <div class="page flex flex-wrap items-center justify-between gap-x-10 gap-y-3 py-8 text-sm text-muted">
+    <p>
+      &copy; {year}
+      <a
+        href={SITE.author.url}
+        class="text-muted underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-current"
+        >{SITE.author.name}</a
+      >
+    </p>
     {
       otherTools.length > 0 && (
         <div>
