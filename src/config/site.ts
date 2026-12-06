@@ -15,7 +15,7 @@ export const SITE = {
   hero: {
     eyebrow: "Free online tool · Runs in your browser",
     headlineBefore: "",
-    headlineHighlight: "Wind Rose",
+    headlineHighlight: "Windrose",
     headlineAfter: " Plot Generator",
     subtitle:
       "A free windrose maker: create a wind rose diagram, chart or plot from your CSV data. Set compass points, speed bins and colors, then download the wind rose as a PNG.",
