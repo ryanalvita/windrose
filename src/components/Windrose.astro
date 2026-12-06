@@ -16,68 +16,75 @@
       </button>
     </div>
     <div class="space-y-4 rounded-2xl border border-line bg-card p-4">
-      <div class="flex flex-wrap gap-4 items-center relative">
-        <label class="font-medium">Compass Points</label>
-        <select
-          id="binCount"
-          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
-        >
-          <option value="4">4</option>
-          <option value="8" selected>8</option>
-          <option value="16">16</option>
-        </select>
-        <label class="font-medium ml-4">Min. Speed</label>
-        <input
-          type="number"
-          id="minSpeed"
-          value="0"
-          min="0"
-          step="0.5"
-          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
-        />
-        <label class="font-medium ml-4">Max. Speed</label>
-        <input
-          type="number"
-          id="maxSpeed"
-          value="10"
-          min="1"
-          step="0.5"
-          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
-        />
-        <label class="font-medium ml-4">Bin Size</label>
-        <input
-          type="number"
-          id="binSize"
-          value="2"
-          min="0.5"
-          step="0.5"
-          class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink w-20 focus:outline-none focus:ring-2 focus:ring-accent"
-        />
-        <div class="flex items-center gap-2 ml-4">
-          <label class="font-medium">Direction:</label>
-          <select
-            id="directionMode"
-            class="px-3 py-2 border border-line-strong rounded-lg bg-bg text-ink focus:outline-none focus:ring-2 focus:ring-accent"
-          >
+      <div class="flex flex-wrap items-end gap-x-5 gap-y-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="binCount" class="text-sm font-semibold">Compass points</label>
+          <select id="binCount" class="h-11 w-24 rounded-lg border border-line-strong bg-bg px-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent">
+            <option value="4">4</option>
+            <option value="8" selected>8</option>
+            <option value="16">16</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="minSpeed" class="text-sm font-semibold">Min. speed (m/s)</label>
+          <input
+            type="number"
+            id="minSpeed"
+            value="0"
+            min="0"
+            step="0.5"
+            class="h-11 w-24 rounded-lg border border-line-strong bg-bg px-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="maxSpeed" class="text-sm font-semibold">Max. speed (m/s)</label>
+          <input
+            type="number"
+            id="maxSpeed"
+            value="10"
+            min="1"
+            step="0.5"
+            class="h-11 w-24 rounded-lg border border-line-strong bg-bg px-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="binSize" class="text-sm font-semibold">Bin size (m/s)</label>
+          <input
+            type="number"
+            id="binSize"
+            value="2"
+            min="0.5"
+            step="0.5"
+            class="h-11 w-24 rounded-lg border border-line-strong bg-bg px-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="directionMode" class="text-sm font-semibold">Direction</label>
+          <select id="directionMode" class="h-11 w-28 rounded-lg border border-line-strong bg-bg px-3 text-ink focus:outline-none focus:ring-2 focus:ring-accent">
             <option value="to">To</option>
             <option value="from">From</option>
           </select>
         </div>
-        <button
-          id="generateDataBtn"
-          class="absolute right-14 top-1/2 -translate-y-1/2 px-2 py-1 bg-card text-ink border border-line-strong rounded-full hover:bg-bg hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer flex items-center"
-          title="Generate Sample Data"
-          style="transition: transform 0.15s, box-shadow 0.15s;"
-        >
-          🎲
-        </button>
-        <button
-          id="colorSchemeBtn"
-          class="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-1 bg-card text-ink border border-line-strong rounded-full hover:bg-bg hover:shadow-lg hover:scale-105 focus:outline-none font-medium transition-all duration-150 cursor-pointer flex items-center"
-          title="Select Color Scheme"
-        >
-          🎨
-        </button>
+        <div class="relative ml-auto flex items-center gap-2">
+          <button
+            id="generateDataBtn"
+            type="button"
+            class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-card text-ink transition-colors hover:bg-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            title="Generate Sample Data"
+            aria-label="Generate sample data"
+          >
+            🎲
+          </button>
+          <button
+            id="colorSchemeBtn"
+            type="button"
+            class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-card text-ink transition-colors hover:bg-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            title="Select Color Scheme"
+            aria-label="Select color scheme"
+          >
+            🎨
+          </button>
+        </div>
       </div>
     </div>
   </div>
