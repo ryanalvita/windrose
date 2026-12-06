@@ -1,190 +1,233 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Utilities such as bg-accent, text-muted, border-line come from these. */
+@theme inline {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Gabarito Variable", "Be Vietnam Pro", system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-highlight: var(--highlight);
+  --color-btn: var(--btn-bg);
+  --color-btn-fg: var(--btn-fg);
+}
+
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+ * Light theme. --h (the accent hue) is set per site from SITE.accentHue
+ * (see BaseLayout.astro). Lightness and chroma are fixed so contrast stays
+ * about the same for any hue; re-check it for yellow and green hues.
  */
-
 :root {
-  --accent: #2337ff;
-  --accent-dark: #000d8a;
-  --black: 15, 18, 25;
-  --gray: 96, 115, 159;
-  --gray-light: 229, 233, 240;
-  --gray-dark: 34, 41, 57;
-  --gray-gradient: rgba(var(--gray-light), 50%), #fff;
-  --box-shadow: 0 2px 6px rgba(var(--gray), 25%),
-    0 8px 24px rgba(var(--gray), 33%), 0 16px 32px rgba(var(--gray), 33%);
+  --h: 317;
+
+  --bg: oklch(0.984 0.004 var(--h));
+  --card: #ffffff;
+  --ink: #0e141b;
+  --muted: #475569;
+  --line: oklch(0.925 0.014 var(--h));
+  --line-strong: oklch(0.86 0.025 var(--h));
+
+  --accent: oklch(0.628 0.199 var(--h));
+  --accent-text: oklch(0.5 0.2 var(--h)); /* links, markers: about 6.6:1 on white */
+  --accent-deep: oklch(0.376 0.148 var(--h));
+  --accent-soft: oklch(0.836 0.095 var(--h));
+  --highlight: oklch(0.814 0.101 var(--h));
+
+  --btn-bg: #0e141b;
+  --btn-fg: #ffffff;
+
+  color-scheme: light;
 }
 
-@font-face {
-  font-family: "Atkinson";
-  src: url("/fonts/atkinson-regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* Dark theme: the same neutrals as ryanalvita.com. */
+.dark {
+  --bg: #0e141b;
+  --card: #151d27;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #243040;
+  --line-strong: #34445a;
+
+  --accent-text: oklch(0.727 0.138 var(--h));
+  --accent-deep: oklch(0.518 0.175 var(--h));
+  --highlight: oklch(0.457 0.166 var(--h));
+
+  --btn-bg: var(--accent);
+  --btn-fg: #0e141b;
+
+  color-scheme: dark;
 }
 
-@font-face {
-  font-family: "Atkinson";
-  src: url("/fonts/atkinson-bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-body {
-  font-family: "Atkinson", sans-serif;
-  margin: 0;
-  padding: 0;
-  text-align: left;
-  background: linear-gradient(var(--gray-gradient)) no-repeat;
-  background-size: 100% 600px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  color: rgb(var(--gray-dark));
-  font-size: 20px;
-  line-height: 1.7;
-}
-
-main {
-  width: 720px;
-  max-width: calc(100% - 2em);
-  margin: auto;
-  padding: 1em 0 2em 0;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0 0 0.5rem 0;
-  color: rgb(var(--black));
-  line-height: 1.2;
-}
-
-h1 {
-  font-size: 3.052em;
-}
-
-h2 {
-  font-size: 2.441em;
-}
-
-h3 {
-  font-size: 1.953em;
-}
-
-h4 {
-  font-size: 1.563em;
-}
-
-.section-heading {
-  font-size: 1.563em;
-}
-
-.page-title {
-  font-size: 2.2em;
-}
-
-h5 {
-  font-size: 1.25em;
-}
-
-strong,
-b {
-  font-weight: 700;
-}
-
-a {
-  color: var(--accent);
-}
-
-a:hover {
-  color: var(--accent);
-}
-
-p {
-  margin-bottom: 1em;
-}
-
-.prose p {
-  margin-bottom: 2em;
-}
-
-textarea {
-  width: 100%;
-  font-size: 16px;
-}
-
-input {
-  font-size: 16px;
-}
-
-table {
-  width: 100%;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-code {
-  padding: 2px 5px;
-  background-color: rgb(var(--gray-light));
-  border-radius: 2px;
-}
-
-pre {
-  padding: 1.5em;
-  border-radius: 8px;
-}
-
-pre > code {
-  all: unset;
-}
-
-blockquote {
-  border-left: 4px solid var(--accent);
-  padding: 0 0 0 20px;
-  margin: 0px;
-  font-size: 1.333em;
-}
-
-hr {
-  border: none;
-  border-top: 1px solid rgb(var(--gray-light));
-}
-
-@media (max-width: 720px) {
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    font-size: 18px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
-
-  main {
-    padding: 1em;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  a {
+    color: var(--accent-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-.sr-only {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  position: absolute !important;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-  /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-  clip: rect(1px 1px 1px 1px);
-  /* maybe deprecated but we need to support legacy browsers */
-  clip: rect(1px, 1px, 1px, 1px);
-  /* modern browsers, clip-path works inwards from each corner */
-  clip-path: inset(50%);
-  /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-  white-space: nowrap;
+@layer components {
+  /* The highlighter swipe behind a key phrase in a headline. */
+  .highlight {
+    background: linear-gradient(
+      transparent 56%,
+      var(--highlight) 56%,
+      var(--highlight) 92%,
+      transparent 92%
+    );
+    padding: 0 0.12em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 150ms ease, background-color 150ms ease;
+  }
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+  }
+  .btn-primary:hover {
+    opacity: 0.88;
+  }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    background: var(--card);
+  }
+
+  /* Rich FAQ answers (HTML from faq.ts). */
+  .faq-body > * + * {
+    margin-top: 0.75rem;
+  }
+  .faq-body ul,
+  .faq-body ol {
+    padding-left: 1.25rem;
+  }
+  .faq-body ul {
+    list-style: disc;
+  }
+  .faq-body ol {
+    list-style: decimal;
+  }
+  .faq-body li + li {
+    margin-top: 0.4rem;
+  }
+  .faq-body strong {
+    color: var(--ink);
+  }
+
+  /* Text pages (guides): readable prose without a typography plugin. */
+  .docs-prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .docs-prose h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .docs-prose p,
+  .docs-prose ul,
+  .docs-prose ol,
+  .docs-prose pre {
+    margin: 0 0 1rem;
+  }
+  .docs-prose ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+  }
+  .docs-prose ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .docs-prose li + li {
+    margin-top: 0.4rem;
+  }
+  .docs-prose code {
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    background: var(--card);
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+  }
+  .docs-prose pre {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    padding: 1rem;
+  }
+  .docs-prose pre code {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .docs-prose a {
+    font-weight: 500;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 67.5rem;
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+  @media (max-width: 40rem) {
+    .page {
+      padding-inline: 1.25rem;
+    }
+  }
 }

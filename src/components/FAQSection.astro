@@ -1,0 +1,15 @@
+---
+import { FAQ_ITEMS } from "../data/faq";
+import FAQList from "./FAQList.astro";
+
+const items = FAQ_ITEMS.filter((f) => f.featured);
+---
+
+<section id="faq" class="page pt-6 pb-24">
+  <div class="max-w-3xl">
+    <h2 class="mb-2 text-4xl leading-tight font-bold">Questions, <span class="highlight">answered</span></h2>
+    <p class="mb-7 text-[1.0625rem] text-muted">Includes how to send feedback and how to support the project.</p>
+    <FAQList items={items} />
+    <p class="mt-7"><a href="/faq/" class="font-semibold">See all questions &rarr;</a></p>
+  </div>
+</section>
