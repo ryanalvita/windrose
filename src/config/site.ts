@@ -13,7 +13,7 @@ export const SITE = {
   accentHue: 250,
 
   hero: {
-    eyebrow: "Free online tool · Runs in your browser",
+    eyebrow: "",
     headlineBefore: "",
     headlineHighlight: "Windrose",
     headlineAfter: " Plot Generator",
